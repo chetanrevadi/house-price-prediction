@@ -1,0 +1,40 @@
+version: "3.8"
+
+services:
+  app:
+    build: .
+    image: house-price-predictor
+    container_name: house-price-api
+    ports:
+      - "5000:5000"
+      - "5001:5001"
+    volumes:
+      # Mount code for live development
+      - ./model.py:/app/model.py
+      - ./app.py:/app/app.py
+      - ./monitor.py:/app/monitor.py
+      - ./auto_retrain.py:/app/auto_retrain.py
+      - ./test_cases.py:/app/test_cases.py
+
+      # Mount templates and static files
+      - ./templates:/app/templates
+      - ./static:/app/static
+
+      # Mount data files
+      - ./housing.csv:/app/housing.csv
+      - ./test_cases.json:/app/test_cases.json
+
+      # Mount persistent data
+      - ./monitoring.csv:/app/monitoring.csv
+      - ./monitor_baseline.json:/app/monitor_baseline.json
+      - ./mlruns:/app/mlruns
+      - ./models:/app/models
+      - ./retrain_history.json:/app/retrain_history.json
+    environment:
+      - FLASK_ENV=development
+      - FLASK_DEBUG=1
+      - GIT_PYTHON_REFRESH=quiet
+      - MLFLOW_TRACKING_URI=file:///app/mlruns
+    command: >
+      sh -c "mlflow ui --backend-store-uri /app/mlruns --host 0.0.0.0 --port 5001 &
+             flask run --host=0.0.0.0 --reload"

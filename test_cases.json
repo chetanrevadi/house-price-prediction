@@ -1,0 +1,58 @@
+[
+    {
+        "name": "Standard Bay Area House",
+        "input": {
+            "longitude": -122.23,
+            "latitude": 37.88,
+            "housing_median_age": 41.0,
+            "total_rooms": 880.0,
+            "total_bedrooms": 129.0,
+            "population": 322.0,
+            "households": 126.0,
+            "median_income": 8.3252,
+            "ocean_proximity": "NEAR BAY"
+        }
+    },
+    {
+        "name": "Expensive SF Property",
+        "input": {
+            "longitude": -122.45,
+            "latitude": 37.77,
+            "housing_median_age": 52.0,
+            "total_rooms": 1250.0,
+            "total_bedrooms": 200.0,
+            "population": 580.0,
+            "households": 185.0,
+            "median_income": 12.5,
+            "ocean_proximity": "NEAR BAY"
+        }
+    },
+    {
+        "name": "Inland Property",
+        "input": {
+            "longitude": -118.25,
+            "latitude": 34.05,
+            "housing_median_age": 35.0,
+            "total_rooms": 950.0,
+            "total_bedrooms": 145.0,
+            "population": 425.0,
+            "households": 140.0,
+            "median_income": 6.2,
+            "ocean_proximity": "INLAND"
+        }
+    },
+    {
+        "name": "Coastal Property",
+        "input": {
+            "longitude": -122.23,
+            "latitude": 37.88,
+            "housing_median_age": 41.0,
+            "total_rooms": 880.0,
+            "total_bedrooms": 129.0,
+            "population": 322.0,
+            "households": 126.0,
+            "median_income": 8.3252,
+            "ocean_proximity": "NEAR BAY"
+        }
+    }
+]

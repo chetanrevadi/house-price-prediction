@@ -1,0 +1,16 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.env
+*.git
+.gitignore
+.dockerignore
+*.log
+mlruns/
+models/
+monitoring.csv
+retrain_history.json
